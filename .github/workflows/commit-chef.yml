@@ -1,0 +1,29 @@
+# Runs the centralized commit-chef reusable workflow to propose safe Python optimizations.
+name: commit-chef
+
+on:
+  schedule:
+    - cron: "30 3 * * *" # 9:00 AM IST daily
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without opening pull requests or pushing state changes"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  optimize:
+    uses: dhruv-gautam-dev/commit-chef/.github/workflows/optimize.yml@main
+    with:
+      dry_run: ${{ inputs.dry_run || false }}
+      base_branch: main
+      python_version: "3.11"
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+      OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}

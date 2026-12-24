@@ -1,11 +1,13 @@
-from fastapi import FastAPI
-from pathlib import Path
-from pypdf import PdfReader
-from groq import Groq
-from pydantic import BaseModel,Field
-from dotenv import load_dotenv
-import os
 import json
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+from fastapi import FastAPI
+from groq import Groq
+from pydantic import BaseModel
+from pypdf import PdfReader
+
 load_dotenv()
 
 my_api_key=os.getenv("GROQ_API_KEY")
@@ -151,7 +153,7 @@ def home():
     # resume_txt= read_pdf(Path("Dhruv_SoftwareDeveloper_2YOE.pdf"))
     # resume=parse_resume(resume_text=resume_txt)
     
-    print(resume.model_dump_json(indent=2))
+    # print(resume.model_dump_json(indent=2))
     return {
         "message":"hire me ai is running "
     }
