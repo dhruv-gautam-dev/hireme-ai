@@ -141,10 +141,12 @@ def home():
     }
 
 @app.post("/chat")
-def chat(request:ChatRequest):
-    resume_txt= read_pdf(Path("Dhruv_SoftwareDeveloper_2YOE.pdf"))
-    resume=parse_resume(resume_text=resume_txt)
-    answer= ask_candidate(request.question,resume)
-    return{
-        "answer":answer
+def chat(request: ChatRequest):
+    global _cached_resume
+    if '_cached_resume' not in globals() or _cached_resume is None:
+        resume_txt = read_pdf(Path("Dhruv_SoftwareDeveloper_2YOE.pdf"))
+        _cached_resume = parse_resume(resume_text=resume_txt)
+    answer = ask_candidate(request.question, _cached_resume)
+    return {
+        "answer": answer
     }
