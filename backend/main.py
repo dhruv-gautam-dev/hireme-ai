@@ -39,43 +39,25 @@ resume_schema= Resume.model_json_schema()
 class ChatRequest(BaseModel):
     question:str | None = None
 
-def ask_candidate(question:str, resume:Resume):
-    system_prompt = f"""
-        You are an AI assistant representing a job candidate.
-
-        Below is everything you know about the candidate.
-
-        {resume.model_dump_json(indent=2)}
-
-        Rules:
-
-        1. Answer only using this information.
-
-        2. Never hallucinate.
-
-        3. If information is unavailable,
-        say
-
-        "I don't have enough information to answer that."
-
-        4. Be professional.
-
-        5. Answer as if HR is interviewing this candidate.
-        """
-    response= client.chat.completions.create(
+def ask_candidate(question: str, resume: Resume):
+    system_prompt = (
+        "You are an AI assistant representing a job candidate.\n\n"
+        "Below is everything you know about the candidate.\n\n"
+        f"{resume.model_dump_json(indent=2)}\n\n"
+        "Rules:\n"
+        "1. Answer only using this information.\n"
+        "2. Never hallucinate.\n"
+        "3. If information is unavailable, say \"I don't have enough information to answer that.\"\n"
+        "4. Be professional.\n"
+        "5. Answer as if HR is interviewing this candidate."
+    )
+    response = client.chat.completions.create(
         model=model,
         messages=[
-            {
-                "role":"system",
-                "content":system_prompt
-            },
-            {
-                "role":"user",
-                "content":question
-            }
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": question}
         ]
-        )
-
+    )
     return response.choices[0].message.content
 
 #parse resume
