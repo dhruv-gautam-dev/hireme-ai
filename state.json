@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "entries": {
+    "3a674cdcaffd680ca6dea028373a60f990d8974e68790b6baf621053a8239abc": {
+      "code_hash": "3a674cdcaffd680ca6dea028373a60f990d8974e68790b6baf621053a8239abc",
+      "file_path": "backend/main.py",
+      "qualname": "parse_resume",
+      "status": "no_change",
+      "reason": "The function is straightforward, clean, and directly uses the OpenAI client and schema definitions correctly without any obvious bottlenecks or performance issues.",
+      "attempts": 1,
+      "timestamp": "2026-12-24T19:15:21.083341Z",
+      "branch": null
+    },
+    "411ffcde4ffad4702d41700841cf480f895d1b3d53babaef765534647fa5236b": {
+      "code_hash": "411ffcde4ffad4702d41700841cf480f895d1b3d53babaef765534647fa5236b",
+      "file_path": "backend/main.py",
+      "qualname": "home",
+      "status": "no_change",
+      "reason": "The function is already extremely simple and optimal, returning a static dictionary with no performance bottleneck or room for significant improvement.",
+      "attempts": 1,
+      "timestamp": "2026-12-24T19:15:28.547569Z",
+      "branch": null
+    },
+    "c5e99f95bfa585f6dbf876f92eb2982eb9f09277679f196db2ed6ebfe75abff5": {
+      "code_hash": "c5e99f95bfa585f6dbf876f92eb2982eb9f09277679f196db2ed6ebfe75abff5",
+      "file_path": "backend/main.py",
+      "qualname": "read_pdf",
+      "status": "no_change",
+      "reason": "The function is already simple and efficient. The previous optimization failed tests because it omitted the trailing newline expected by the test suite.",
+      "attempts": 2,
+      "timestamp": "2026-12-24T19:15:27.873001Z",
+      "branch": null
+    },
+    "d2fbc0e2fb98cdd915dafdbb3ca8a3e5be5da17e81c83e86bb421c6985217070": {
+      "code_hash": "d2fbc0e2fb98cdd915dafdbb3ca8a3e5be5da17e81c83e86bb421c6985217070",
+      "file_path": "backend/main.py",
+      "qualname": "ask_candidate",
+      "status": "no_change",
+      "reason": "The function is already concise, clean, and directly uses the Pydantic model serialization as intended. No worthwhile performance or readability improvement can be made without changing behavior.",
+      "attempts": 1,
+      "timestamp": "2026-12-24T19:15:16.506839Z",
+      "branch": null
+    },
+    "db6fac72ba9a0f85d28e038804c905fafc1a6bf48bd99a8e235d05b6fa4a4c77": {
+      "code_hash": "db6fac72ba9a0f85d28e038804c905fafc1a6bf48bd99a8e235d05b6fa4a4c77",
+      "file_path": "backend/main.py",
+      "qualname": "chat",
+      "status": "optimized",
+      "reason": "Cached the PDF reading and resume parsing outside of the request handler so it is not re-executed on every chat request, significantly improving response latency.",
+      "attempts": 1,
+      "timestamp": "2026-12-24T19:15:30.531218Z",
+      "branch": "commit-chef/chat-db6fac72"
+    }
+  }
+}
