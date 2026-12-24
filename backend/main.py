@@ -100,6 +100,7 @@ def parse_resume(resume_text):
 
         """
 
+    # Construct chat messages for the LLM API
     message_system={
         "role":"system",
         "content":system_prompt
@@ -112,9 +113,13 @@ def parse_resume(resume_text):
     response_format={
         "type":"json_object"
     }
+
+    # Force JSON output mode for reliable parsing
     response= client.chat.completions.create(model=model, messages=messages, temperature=0, response_format=response_format)
     raw_output=response.choices[0].message.content
     data= json.loads(raw_output)
+
+    # Validate and structure the raw dictionary into a Pydantic model
     resume= Resume(**data)
     return resume
 
